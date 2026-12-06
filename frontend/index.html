@@ -3,359 +3,380 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f6">
     <meta
       name="description"
-      content="TwinLife dashboard prototype for a personal health intelligence platform."
+      content="TwinLife helps you organize your personal health information in one private, user-controlled space."
     >
-    <meta name="theme-color" content="#f5f7fb">
-    <title>TwinLife — Health dashboard preview</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="app.js" defer></script>
+    <title>TwinLife — your health story, in one place</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-        <a class="brand" href="#dashboard" aria-label="TwinLife home">
+    <div id="landing-view">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="TwinLife home">
           <span class="brand-mark" aria-hidden="true">t</span>
           <span>TwinLife</span>
         </a>
-
-        <div class="workspace-label">WORKSPACE</div>
-        <nav class="primary-nav">
-          <a class="nav-link is-active" href="#dashboard" aria-current="page">
-            <span class="nav-icon" aria-hidden="true">⌂</span>
-            <span>Overview</span>
-          </a>
-          <a class="nav-link" href="#health-twin">
-            <span class="nav-icon" aria-hidden="true">◉</span>
-            <span>Health twin</span>
-          </a>
-          <a class="nav-link" href="#reports">
-            <span class="nav-icon" aria-hidden="true">▤</span>
-            <span>Reports</span>
-            <span class="nav-count">3</span>
-          </a>
-          <a class="nav-link" href="#nutrition">
-            <span class="nav-icon" aria-hidden="true">◇</span>
-            <span>Nutrition</span>
-          </a>
-          <a class="nav-link" href="#fitness">
-            <span class="nav-icon" aria-hidden="true">⌁</span>
-            <span>Fitness</span>
-          </a>
-          <a class="nav-link" href="#timeline">
-            <span class="nav-icon" aria-hidden="true">◷</span>
-            <span>Health timeline</span>
-          </a>
+        <nav id="public-nav" class="public-nav" aria-label="Main navigation">
+          <a href="#capabilities">Capabilities</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#community">Open source</a>
         </nav>
-
-        <div class="sidebar-bottom">
-          <a class="nav-link emergency-link" href="#emergency">
-            <span class="nav-icon" aria-hidden="true">+</span>
-            <span>Emergency hub</span>
-          </a>
-          <div class="sidebar-note">
-            <span class="note-icon" aria-hidden="true">✦</span>
-            <p>Your health story, connected.</p>
-            <span>Personal health, thoughtfully together.</span>
-          </div>
-          <div class="profile-chip">
-            <span class="avatar" aria-hidden="true">AD</span>
-            <span class="profile-copy">
-              <strong>Demo account</strong>
-              <span>Preview workspace</span>
-            </span>
-            <span class="profile-menu" aria-hidden="true">···</span>
-          </div>
-        </div>
-      </aside>
-
-      <main class="main-content" id="main-content">
-        <header class="topbar">
-          <button
-            class="menu-toggle"
-            id="menu-toggle"
-            type="button"
-            aria-controls="sidebar"
-            aria-expanded="false"
-            aria-label="Open navigation"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
+        <div class="header-actions">
+          <button class="button button-quiet" type="button" data-auth-open="signin">Sign in</button>
+          <button class="button button-primary button-small" type="button" data-auth-open="signup">
+            Create account
           </button>
-          <div class="breadcrumbs">
-            <span>Workspace</span>
-            <span aria-hidden="true">/</span>
-            <strong>Overview</strong>
-          </div>
-          <div class="topbar-actions">
-            <span class="demo-pill"><span aria-hidden="true"></span> Demo data</span>
-            <a class="topbar-emergency" href="#emergency">
-              <span aria-hidden="true">+</span> Emergency card
-            </a>
-          </div>
-        </header>
+          <button
+            id="mobile-nav-toggle"
+            class="icon-button mobile-nav-toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="public-nav"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </header>
 
-        <div class="page-content">
-          <div class="demo-notice" role="note">
-            <span class="notice-symbol" aria-hidden="true">i</span>
-            <p>
-              <strong>Prototype preview.</strong> Everything shown is fictional
-              sample data. This dashboard does not store or process health
-              information and is not for medical or emergency use.
+      <main>
+        <section class="hero section-wrap">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> A calmer way to keep track</p>
+            <h1>Your health story,<br><em>all in one place.</em></h1>
+            <p class="hero-description">
+              TwinLife gives you a personal space to organize everyday wellness
+              notes, activity, and health records—so your information is easier
+              to review and share on your terms.
             </p>
-          </div>
-
-          <section class="welcome-row" id="dashboard" aria-labelledby="welcome-title">
-            <div>
-              <p class="eyebrow">SATURDAY, 14 NOVEMBER</p>
-              <h1 id="welcome-title">Your health, <span>in one place.</span></h1>
-              <p class="welcome-copy">
-                A clearer view of your health journey starts here.
-              </p>
-            </div>
-            <a class="button button-primary" href="#health-twin">
-              Explore your health twin <span aria-hidden="true">→</span>
-            </a>
-          </section>
-
-          <section class="overview-grid" aria-label="Health overview preview">
-            <article class="card completion-card">
-              <div class="card-heading">
-                <div>
-                  <p class="card-label">PROFILE SNAPSHOT</p>
-                  <h2>Health twin</h2>
-                </div>
-                <span class="heading-icon teal-icon" aria-hidden="true">◉</span>
-              </div>
-              <div class="completion-body">
-                <div class="completion-ring" aria-label="82 percent profile completeness">
-                  <span><strong>82</strong><small>%</small></span>
-                </div>
-                <div>
-                  <strong class="body-title">A good start</strong>
-                  <p class="muted-copy">
-                    Your demo profile is taking shape. Additions will help build
-                    a more complete picture.
-                  </p>
-                  <a class="text-link" href="#health-twin">View profile <span aria-hidden="true">→</span></a>
-                </div>
-              </div>
-              <div class="card-footnote"><span class="demo-dot"></span> Sample profile only</div>
-            </article>
-
-            <article class="card activity-card">
-              <div class="card-heading">
-                <div>
-                  <p class="card-label">DAILY MOVEMENT</p>
-                  <h2>Activity snapshot</h2>
-                </div>
-                <span class="heading-icon violet-icon" aria-hidden="true">⌁</span>
-              </div>
-              <div class="activity-total">
-                <strong>6,420</strong>
-                <span>steps <span class="today-tag">sample</span></span>
-              </div>
-              <div class="mini-chart" role="img" aria-label="Illustrative activity chart, not connected to a fitness device">
-                <span style="--bar: 42%"></span>
-                <span style="--bar: 60%"></span>
-                <span style="--bar: 48%"></span>
-                <span style="--bar: 78%"></span>
-                <span style="--bar: 55%"></span>
-                <span style="--bar: 88%"></span>
-                <span class="bar-today" style="--bar: 68%"></span>
-              </div>
-              <div class="chart-days" aria-hidden="true">
-                <span>M</span><span>T</span><span>W</span><span>T</span>
-                <span>F</span><span>S</span><span>S</span>
-              </div>
-              <div class="card-footnote"><span class="demo-dot"></span> Not connected to a wearable</div>
-            </article>
-
-            <article class="card documents-card">
-              <div class="card-heading">
-                <div>
-                  <p class="card-label">YOUR RECORDS</p>
-                  <h2>Recent reports</h2>
-                </div>
-                <span class="heading-icon amber-icon" aria-hidden="true">▤</span>
-              </div>
-              <div class="report-total"><strong>03</strong><span>sample documents</span></div>
-              <div class="report-preview">
-                <span class="file-icon" aria-hidden="true">PDF</span>
-                <span><strong>Blood test</strong><small>Added 12 Nov · Sample</small></span>
-                <span class="report-arrow" aria-hidden="true">→</span>
-              </div>
-              <a class="text-link" href="#reports">Browse reports <span aria-hidden="true">→</span></a>
-            </article>
-          </section>
-
-          <div class="section-grid">
-            <section class="card twin-card" id="health-twin" aria-labelledby="twin-title">
-              <div class="section-heading">
-                <div>
-                  <p class="card-label">LIVING DIGITAL HEALTH TWIN</p>
-                  <h2 id="twin-title">A snapshot of you</h2>
-                </div>
-                <a class="text-link" href="#emergency">Emergency details <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="twin-details">
-                <div class="detail-tile">
-                  <span class="detail-icon blood-icon" aria-hidden="true">+</span>
-                  <span><small>Blood group</small><strong>B positive</strong></span>
-                </div>
-                <div class="detail-tile">
-                  <span class="detail-icon allergy-icon" aria-hidden="true">!</span>
-                  <span><small>Allergies</small><strong>Peanuts</strong></span>
-                </div>
-                <div class="detail-tile">
-                  <span class="detail-icon medication-icon" aria-hidden="true">⌁</span>
-                  <span><small>Medication</small><strong>Vitamin D</strong></span>
-                </div>
-                <div class="detail-tile">
-                  <span class="detail-icon history-icon" aria-hidden="true">◷</span>
-                  <span><small>Health history</small><strong>2 entries</strong></span>
-                </div>
-              </div>
-              <p class="data-caption">Fictional details for interface preview — not a medical record.</p>
-            </section>
-
-            <section class="card assistant-card" aria-labelledby="assistant-title">
-              <div class="assistant-orb" aria-hidden="true"><span>✦</span></div>
-              <div>
-                <p class="card-label">TWINLIFE ASSISTANT</p>
-                <h2 id="assistant-title">Health guidance, with context.</h2>
-                <p class="muted-copy">
-                  A future assistant could help make health information easier
-                  to understand.
-                </p>
-                <span class="coming-soon"><span></span> AI assistant coming later</span>
-              </div>
-            </section>
-          </div>
-
-          <div class="section-grid lower-grid">
-            <section class="card reports-card" id="reports" aria-labelledby="reports-title">
-              <div class="section-heading">
-                <div>
-                  <p class="card-label">HEALTH DOCUMENT VAULT</p>
-                  <h2 id="reports-title">Recent reports</h2>
-                </div>
-                <a class="text-link" href="#reports-list">View all <span aria-hidden="true">→</span></a>
-              </div>
-              <div class="report-list" id="reports-list">
-                <div class="report-row">
-                  <span class="file-icon" aria-hidden="true">PDF</span>
-                  <span class="report-name"><strong>Blood test</strong><small>12 November · Demo document</small></span>
-                  <span class="file-size">PDF</span>
-                </div>
-                <div class="report-row">
-                  <span class="file-icon file-icon-blue" aria-hidden="true">PDF</span>
-                  <span class="report-name"><strong>Vaccination record</strong><small>02 October · Demo document</small></span>
-                  <span class="file-size">PDF</span>
-                </div>
-                <div class="report-row">
-                  <span class="file-icon file-icon-violet" aria-hidden="true">PDF</span>
-                  <span class="report-name"><strong>Prescription</strong><small>18 September · Demo document</small></span>
-                  <span class="file-size">PDF</span>
-                </div>
-              </div>
-            </section>
-
-            <section class="card nutrition-card" id="nutrition" aria-labelledby="nutrition-title">
-              <div class="section-heading">
-                <div>
-                  <p class="card-label">SMART NUTRITION</p>
-                  <h2 id="nutrition-title">Food insights</h2>
-                </div>
-                <span class="heading-icon green-icon" aria-hidden="true">◇</span>
-              </div>
-              <div class="nutrition-empty">
-                <span class="nutrition-illustration" aria-hidden="true">✳</span>
-                <strong>Your nutrition story starts here</strong>
-                <p>Product scanning and personalized insights are not available in this preview.</p>
-                <span class="coming-soon"><span></span> Planned feature</span>
-              </div>
-            </section>
-          </div>
-
-          <div class="section-grid lower-grid">
-            <section class="card timeline-card" id="timeline" aria-labelledby="timeline-title">
-              <div class="section-heading">
-                <div>
-                  <p class="card-label">YOUR HEALTH JOURNEY</p>
-                  <h2 id="timeline-title">Timeline</h2>
-                </div>
-                <a class="text-link" href="#timeline">Full timeline <span aria-hidden="true">→</span></a>
-              </div>
-              <ol class="timeline-list">
-                <li>
-                  <span class="timeline-marker marker-teal" aria-hidden="true"></span>
-                  <span class="timeline-copy"><strong>Blood test added</strong><small>12 November · Sample record</small></span>
-                  <span class="timeline-type">Report</span>
-                </li>
-                <li>
-                  <span class="timeline-marker marker-violet" aria-hidden="true"></span>
-                  <span class="timeline-copy"><strong>Routine check-up</strong><small>02 October · Sample event</small></span>
-                  <span class="timeline-type">Visit</span>
-                </li>
-                <li>
-                  <span class="timeline-marker marker-amber" aria-hidden="true"></span>
-                  <span class="timeline-copy"><strong>Vaccination record</strong><small>18 September · Sample record</small></span>
-                  <span class="timeline-type">Vaccine</span>
-                </li>
-              </ol>
-            </section>
-
-            <section class="card fitness-card" id="fitness" aria-labelledby="fitness-title">
-              <div class="section-heading">
-                <div>
-                  <p class="card-label">FITNESS INTEGRATION</p>
-                  <h2 id="fitness-title">Movement & rest</h2>
-                </div>
-                <span class="heading-icon violet-icon" aria-hidden="true">⌁</span>
-              </div>
-              <div class="fitness-stats">
-                <div><small>Steps</small><strong>6,420</strong><span>Sample activity</span></div>
-                <div><small>Sleep</small><strong>7h 15m</strong><span>Sample activity</span></div>
-              </div>
-              <div class="integration-note">
-                <span aria-hidden="true">↗</span>
-                <p>Fitness data is not connected. Device integrations are planned, not available.</p>
-              </div>
-            </section>
-          </div>
-
-          <section class="card emergency-card" id="emergency" aria-labelledby="emergency-title">
-            <div class="emergency-heading">
-              <div class="emergency-symbol" aria-hidden="true">+</div>
-              <div>
-                <p class="card-label">EMERGENCY HUB</p>
-                <h2 id="emergency-title">Important information, easy to find.</h2>
-                <p class="muted-copy">
-                  This preview card contains fictional details. It is not
-                  connected to emergency services and should not be used in an emergency.
-                </p>
-              </div>
-              <button class="button button-light" id="print-card" type="button">
-                Print demo card <span aria-hidden="true">↗</span>
+            <div class="hero-actions">
+              <button class="button button-primary button-large" type="button" data-auth-open="signup">
+                Get started <span aria-hidden="true">→</span>
+              </button>
+              <button class="button button-outline button-large" type="button" data-auth-open="signin">
+                Sign in
               </button>
             </div>
-            <div class="emergency-details">
-              <div><small>Blood group</small><strong>B positive</strong></div>
-              <div><small>Allergies</small><strong>Peanuts</strong></div>
-              <div><small>Medication</small><strong>Vitamin D</strong></div>
-              <div><small>Emergency contact</small><strong>Demo contact · Not real</strong></div>
+            <p class="hero-note">Private by design. You control what you add.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-card hero-card-main">
+              <div class="hero-card-top">
+                <span class="mini-mark">t</span>
+                <span class="tiny-label">YOUR HEALTH SPACE</span>
+                <span class="card-menu">•••</span>
+              </div>
+              <div class="hero-card-title">A clearer picture,<br>at your pace.</div>
+              <div class="hero-card-graphic">
+                <span class="graphic-line"></span>
+                <span class="graphic-dot"></span>
+                <span class="graphic-label">Your data, your story</span>
+              </div>
+              <div class="hero-card-footer">
+                <span><i class="feature-dot dot-sage"></i> Activity</span>
+                <span><i class="feature-dot dot-coral"></i> Records</span>
+                <span><i class="feature-dot dot-blue"></i> Profile</span>
+              </div>
             </div>
-          </section>
+            <div class="float-chip chip-top"><span class="chip-icon">✳</span> A space that’s yours</div>
+            <div class="float-chip chip-bottom"><span class="chip-icon chip-icon-coral">♡</span> Built around you</div>
+          </div>
+        </section>
 
-          <footer class="page-footer">
-            <span>© 2026 TwinLife · Open-source prototype</span>
-            <span>Not a medical device. Not for emergency use.</span>
-          </footer>
-        </div>
+        <section id="capabilities" class="capabilities-section section-wrap">
+          <div class="section-heading">
+            <p class="eyebrow">One connected view</p>
+            <h2>Make room for the<br><em>whole picture.</em></h2>
+            <p>Keep the details that matter together, without turning your health into another chore.</p>
+          </div>
+          <div class="capability-grid">
+            <article class="capability-card">
+              <span class="capability-icon icon-green" aria-hidden="true">◉</span>
+              <h3>Your personal health twin</h3>
+              <p>A personal profile for the health details you choose to record and keep up to date.</p>
+            </article>
+            <article class="capability-card">
+              <span class="capability-icon icon-coral" aria-hidden="true">▤</span>
+              <h3>A home for your records</h3>
+              <p>Keep report summaries and health notes together, ready for you to review when you need them.</p>
+            </article>
+            <article class="capability-card">
+              <span class="capability-icon icon-blue" aria-hidden="true">⌁</span>
+              <h3>Everyday wellness</h3>
+              <p>Log steps and sleep over time, and build a simple view of the patterns you want to notice.</p>
+            </article>
+            <article class="capability-card">
+              <span class="capability-icon icon-gold" aria-hidden="true">＋</span>
+              <h3>An emergency summary</h3>
+              <p>Keep key profile information easy to find. TwinLife is not an emergency response service.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="how-it-works" class="how-section">
+          <div class="section-wrap how-inner">
+            <div class="section-heading">
+              <p class="eyebrow">Simple by design</p>
+              <h2>Your information.<br><em>Your choices.</em></h2>
+              <p>Start with what’s useful today. Add or update details whenever you want.</p>
+            </div>
+            <ol class="steps-list">
+              <li>
+                <span class="step-number">01</span>
+                <div><h3>Create your private account</h3><p>Sign in securely with Firebase Authentication.</p></div>
+              </li>
+              <li>
+                <span class="step-number">02</span>
+                <div><h3>Add the details you choose</h3><p>Update your profile, log a day, or add a report summary.</p></div>
+              </li>
+              <li>
+                <span class="step-number">03</span>
+                <div><h3>Review your personal dashboard</h3><p>Your information is separated by account and stays under your control.</p></div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="community" class="community-section section-wrap">
+          <div class="community-copy">
+            <p class="eyebrow">Built in the open</p>
+            <h2>Better health tools,<br><em>together.</em></h2>
+            <p>
+              TwinLife is an open-source project. Explore the code, suggest an
+              improvement, or help make the experience more accessible and useful.
+            </p>
+            <a class="text-link" href="https://github.com/AnnsuChoudhary/TwinLife" target="_blank" rel="noreferrer">
+              Explore the project <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="community-panel">
+            <span class="community-symbol" aria-hidden="true">✳</span>
+            <p class="community-quote">“Small, thoughtful tools can make the important things easier to keep close.”</p>
+            <p class="community-caption">A community project for personal health organization</p>
+            <a href="https://github.com/AnnsuChoudhary/TwinLife/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Read the contributor guide <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+
+        <section class="closing-cta">
+          <div class="section-wrap closing-inner">
+            <div>
+              <p class="eyebrow">A space for your health story</p>
+              <h2>Start with what matters to you.</h2>
+            </div>
+            <button class="button button-light button-large" type="button" data-auth-open="signup">
+              Create your account <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
       </main>
+
+      <footer class="site-footer section-wrap">
+        <a class="brand" href="/" aria-label="TwinLife home">
+          <span class="brand-mark" aria-hidden="true">t</span><span>TwinLife</span>
+        </a>
+        <p>Open source, personal by design.</p>
+        <p class="footer-caution">Not medical advice or an emergency service.</p>
+      </footer>
+      <p id="configuration-message" class="configuration-message" role="status" hidden></p>
+      <div id="connection-message" class="connection-message" role="status" hidden></div>
     </div>
+
+    <main id="dashboard-view" class="dashboard-view" hidden>
+      <header class="dashboard-header">
+        <a class="brand" href="/" aria-label="TwinLife dashboard">
+          <span class="brand-mark" aria-hidden="true">t</span><span>TwinLife</span>
+        </a>
+        <div class="dashboard-account">
+          <span class="avatar" data-profile-initials aria-hidden="true">TL</span>
+          <div class="account-copy">
+            <strong data-identity-name></strong>
+            <small data-identity-email></small>
+          </div>
+          <button id="sign-out" class="button button-quiet" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <div class="dashboard-shell">
+        <aside class="dashboard-sidebar">
+          <p class="sidebar-label">YOUR SPACE</p>
+          <a class="dashboard-nav-link active" href="#overview">Overview</a>
+          <a class="dashboard-nav-link" href="#daily-activity">Daily activity</a>
+          <a class="dashboard-nav-link" href="#health-records">Health records</a>
+          <a class="dashboard-nav-link" href="#emergency-summary">Emergency summary</a>
+          <div class="sidebar-note">
+            <span class="sidebar-note-icon" aria-hidden="true">⌑</span>
+            <strong>Your information stays yours.</strong>
+            <p>TwinLife helps organize information; it does not provide medical advice.</p>
+          </div>
+        </aside>
+
+        <section class="dashboard-main" id="overview" aria-labelledby="dashboard-title">
+          <div class="dashboard-welcome">
+            <div>
+              <p class="eyebrow">YOUR PERSONAL HEALTH SPACE</p>
+              <h1 id="dashboard-title">Welcome, <span data-welcome-name>friend</span>.</h1>
+              <p>Keep your health details together, at your own pace.</p>
+            </div>
+            <button class="button button-primary" type="button" data-dialog-open="profile-dialog">
+              <span aria-hidden="true">＋</span> Update profile
+            </button>
+          </div>
+
+          <div id="dashboard-notice" class="notice-banner" role="status" hidden></div>
+          <div id="dashboard-error" class="error-banner" role="alert" hidden></div>
+          <div id="dashboard-loading" class="loading-banner" role="status" hidden>Loading your private dashboard…</div>
+
+          <div class="dashboard-grid">
+            <article class="dashboard-card profile-card">
+              <div class="card-heading">
+                <div><p class="card-kicker">YOUR PROFILE</p><h2>Personal details</h2></div>
+                <button class="icon-button edit-button" type="button" data-dialog-open="profile-dialog" aria-label="Edit profile">✎</button>
+              </div>
+              <div class="profile-card-person">
+                <span class="avatar avatar-large" data-profile-initials aria-hidden="true">TL</span>
+                <div><strong data-profile="full_name">Not provided</strong><small data-profile-summary>Profile in progress</small></div>
+              </div>
+              <div class="completion-row">
+                <div class="completion-track"><span id="completion-bar"></span></div>
+                <span><strong data-dashboard="profile-completeness">0</strong>% complete</span>
+              </div>
+              <button class="text-link-button" type="button" data-dialog-open="profile-dialog">Complete your profile <span aria-hidden="true">→</span></button>
+            </article>
+
+            <article class="dashboard-card metrics-card" id="daily-activity">
+              <div class="card-heading">
+                <div><p class="card-kicker">TODAY &amp; YOUR LOGS</p><h2>Daily activity</h2></div>
+                <button class="icon-button edit-button" type="button" data-dialog-open="metrics-dialog" aria-label="Log daily activity">＋</button>
+              </div>
+              <div class="metric-summary">
+                <div class="metric-value-block">
+                  <span class="metric-icon metric-icon-green" aria-hidden="true">⌁</span>
+                  <span><strong data-dashboard="steps">0</strong><small>steps</small></span>
+                </div>
+                <div class="metric-value-block">
+                  <span class="metric-icon metric-icon-blue" aria-hidden="true">☾</span>
+                  <span><strong data-dashboard="sleep-hours">—</strong><small>hours sleep</small></span>
+                </div>
+              </div>
+              <p class="metric-date-label">Latest entry: <span data-dashboard="metrics-date">No entries yet</span></p>
+              <div id="metrics-history" class="metrics-history"></div>
+              <button class="text-link-button" type="button" data-dialog-open="metrics-dialog">Log daily metrics <span aria-hidden="true">→</span></button>
+            </article>
+
+            <article class="dashboard-card emergency-card" id="emergency-summary">
+              <div class="card-heading">
+                <div><p class="card-kicker">QUICK REFERENCE</p><h2>Emergency summary</h2></div>
+                <span class="emergency-mark" aria-hidden="true">＋</span>
+              </div>
+              <p class="card-description">Your summary is only as complete as the details you choose to add.</p>
+              <dl class="emergency-details">
+                <div><dt>Blood group</dt><dd data-profile="blood_group">Not provided</dd></div>
+                <div><dt>Allergies</dt><dd data-profile="allergies">Not provided</dd></div>
+                <div><dt>Medication</dt><dd data-profile="medication">Not provided</dd></div>
+              </dl>
+              <button class="text-link-button" type="button" data-dialog-open="profile-dialog">Review details <span aria-hidden="true">→</span></button>
+            </article>
+
+            <article class="dashboard-card records-card" id="health-records">
+              <div class="card-heading">
+                <div><p class="card-kicker">YOUR PERSONAL ARCHIVE</p><h2>Report summaries</h2></div>
+                <button class="button button-outline button-small" type="button" data-dialog-open="report-dialog">Add summary</button>
+              </div>
+              <p class="card-description">Add text summaries for your own reference. TwinLife does not upload or store report files.</p>
+              <div id="reports-list" class="reports-list"></div>
+              <div class="records-footer"><span><strong data-dashboard="report-count">0</strong> summaries</span><span>Private to your account</span></div>
+            </article>
+
+            <article class="dashboard-card timeline-card">
+              <div class="card-heading">
+                <div><p class="card-kicker">YOUR RECENT UPDATES</p><h2>Timeline</h2></div>
+              </div>
+              <ol id="timeline-list" class="timeline-list"></ol>
+              <p id="timeline-empty" class="empty-state">Your updates will appear here when you add them.</p>
+            </article>
+          </div>
+          <p class="dashboard-disclaimer">
+            TwinLife is a personal organization tool, not a medical device or emergency service.
+            Do not rely on it for diagnosis or urgent care.
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="auth-dialog" class="app-dialog auth-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <div class="dialog-brand"><span class="brand-mark" aria-hidden="true">t</span></div>
+      <p class="eyebrow">YOUR HEALTH SPACE</p>
+      <h2 id="auth-title">Welcome back</h2>
+      <p id="auth-description" class="dialog-intro">Sign in to see your personal dashboard.</p>
+      <form id="auth-form" novalidate>
+        <label id="auth-name-wrap" class="form-field" hidden>
+          <span>Your name</span>
+          <input id="auth-name" name="display_name" autocomplete="name" maxlength="80">
+        </label>
+        <label class="form-field">
+          <span>Email address</span>
+          <input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254">
+        </label>
+        <label class="form-field">
+          <span>Password</span>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6">
+        </label>
+        <label id="auth-confirm-wrap" class="form-field" hidden>
+          <span>Confirm password</span>
+          <input id="auth-confirm" name="password_confirmation" type="password" autocomplete="new-password" minlength="6">
+        </label>
+        <p id="auth-error" class="form-feedback" role="alert" hidden></p>
+        <button id="auth-submit" class="button button-primary button-full" type="submit">Sign in</button>
+      </form>
+      <p id="auth-switch-copy" class="auth-switch">New to TwinLife? <button type="button" data-auth-switch="signup">Create an account</button></p>
+      <p class="dialog-security-note">TwinLife helps organize information and does not provide medical advice.</p>
+    </dialog>
+
+    <dialog id="metrics-dialog" class="app-dialog entry-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="eyebrow">DAILY WELLNESS</p><h2>Log your day</h2>
+      <p class="dialog-intro">Add the steps and sleep details you want to track.</p>
+      <form id="metrics-form">
+        <label class="form-field"><span>Date</span><input id="metric-date" name="date" type="date" required></label>
+        <label class="form-field"><span>Steps</span><input id="metric-steps" name="steps" type="number" min="0" max="200000" step="1" required></label>
+        <label class="form-field"><span>Sleep (hours)</span><input id="metric-sleep" name="sleep_hours" type="number" min="0" max="24" step="0.25" required></label>
+        <p id="metrics-feedback" class="form-feedback" role="status" hidden></p>
+        <div class="dialog-actions"><button class="button button-outline" type="button" data-dialog-close>Cancel</button><button class="button button-primary" type="submit">Save metrics</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="profile-dialog" class="app-dialog entry-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="eyebrow">YOUR DETAILS</p><h2>Update your profile</h2>
+      <p class="dialog-intro">Only add information you are comfortable keeping in your account.</p>
+      <form id="profile-form">
+        <label class="form-field"><span>Full name</span><input id="profile-name" name="full_name" required maxlength="80"></label>
+        <label class="form-field"><span>Blood group <small>(optional)</small></span><input id="profile-blood-group" name="blood_group" maxlength="30"></label>
+        <label class="form-field"><span>Allergies <small>(optional)</small></span><input id="profile-allergies" name="allergies" maxlength="250"></label>
+        <label class="form-field"><span>Medication <small>(optional)</small></span><input id="profile-medication" name="medication" maxlength="250"></label>
+        <p id="profile-feedback" class="form-feedback" role="status" hidden></p>
+        <div class="dialog-actions"><button class="button button-outline" type="button" data-dialog-close>Cancel</button><button class="button button-primary" type="submit">Save profile</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="report-dialog" class="app-dialog entry-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <p class="eyebrow">PERSONAL ARCHIVE</p><h2>Add a report summary</h2>
+      <p class="dialog-intro">This saves a text summary only. Do not enter information you do not want stored.</p>
+      <form id="report-form">
+        <label class="form-field"><span>Title</span><input id="report-title" name="title" required maxlength="120"></label>
+        <label class="form-field"><span>Date</span><input id="report-date" name="date" type="date" required></label>
+        <label class="form-field"><span>Notes <small>(optional)</small></span><textarea id="report-notes" name="notes" rows="4" maxlength="1000"></textarea></label>
+        <p id="report-feedback" class="form-feedback" role="status" hidden></p>
+        <div class="dialog-actions"><button class="button button-outline" type="button" data-dialog-close>Cancel</button><button class="button button-primary" type="submit">Save summary</button></div>
+      </form>
+    </dialog>
   </body>
 </html>

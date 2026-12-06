@@ -1,0 +1,38 @@
+# Python environments and generated files
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+# Firebase Admin service-account keys (including downloaded default names)
+*.json
+serviceAccount*.json
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk-*.json
+
+# Test, coverage, and build output
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# JavaScript dependencies (if introduced later)
+node_modules/
+
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*.log
